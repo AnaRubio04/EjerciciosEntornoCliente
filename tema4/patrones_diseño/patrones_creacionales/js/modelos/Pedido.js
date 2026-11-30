@@ -1,5 +1,3 @@
-import { PedidoBuilder } from "../patrones/PedidoBuilder";
-
 export class Pedido {
     constructor(solicitante, producto, cantidad, prioridad, observaciones, entregaAula, garantia){
         this.solicitante = solicitante;
@@ -13,6 +11,6 @@ export class Pedido {
 }
 
 
-new Pedido ("Ana", 3, "alta", "pronto", false);
+//new Pedido ("Ana", 3, "alta", "pronto", false);
 
-let pedido = new PedidoBuilder("Ana", producto).conCantidad(2).conPrioridad("alta").conGarantia(true).build();
+//let pedido = new PedidoBuilder("Ana", producto).conCantidad(2).conPrioridad("alta").conGarantia(true).build();

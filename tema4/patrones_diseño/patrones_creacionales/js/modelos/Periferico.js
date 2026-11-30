@@ -3,7 +3,7 @@ export class Periferico {
         this.nombre = nombre;
         this.precio = Number(precio);
         this.categoria = "periferico";
-        this.conexion = Number(conexion);
+        this.conexion = conexion;
     }
 
     getDescripcion(){

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHLAB - Pedidos</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script type="module" src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <main>
+
+        <h1>TECHLAB</h1>
+        <h2>Configurador de pedidos</h2>
+
+        <form id="formulario">
+
+            <h3>Datos del solicitante</h3>
+
+            <label for="solicitante">Nombre:</label>
+            <input type="text" id="solicitante" required>
+
+            <h3>Datos del producto</h3>
+
+            <label for="tipo">Tipo de producto:</label>
+            <select id="tipo">
+                <option value="portatil">Portátil</option>
+                <option value="monitor">Monitor</option>
+                <option value="periferico">Periférico</option>
+            </select>
+
+            <label for="nombreProducto">Nombre del producto:</label>
+            <input type="text" id="nombreProducto" required>
+
+            <label for="precio">Precio:</label>
+            <input type="number" id="precio" min="0.01" step="0.01" required>
+
+            <label id="labelExtra" for="extra">RAM (GB):</label>
+            <input type="number" id="extra" min="1" required>
+
+            <h3>Configuración del pedido</h3>
+
+            <label for="cantidad">Cantidad:</label>
+            <input type="number" id="cantidad" min="1" value="1" required>
+
+            <label for="prioridad">Prioridad:</label>
+            <select id="prioridad">
+                <option value="normal">Normal</option>
+                <option value="alta">Alta</option>
+                <option value="baja">Baja</option>
+            </select>
+
+            <label for="observaciones">Observaciones:</label>
+            <textarea id="observaciones"></textarea>
+
+            <label>
+                <input type="checkbox" id="entregaAula">
+                Entrega en aula
+            </label>
+
+            <label>
+                <input type="checkbox" id="garantia">
+                Garantía ampliada
+            </label>
+
+            <button type="submit">Añadir pedido</button>
+
+            <button type="button" id="vaciar">
+                Vaciar pedidos
+            </button>
+
+        </form>
+
+        <p id="mensaje"></p>
+
+        <section>
+            <h2>Pedidos registrados</h2>
+            <div id="listaPedidos"></div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

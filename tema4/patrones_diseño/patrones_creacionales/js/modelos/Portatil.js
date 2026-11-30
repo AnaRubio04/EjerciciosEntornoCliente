@@ -10,4 +10,4 @@ export class Portatil {
         return `${this.nombre} - ${this.ram} GB RAM`;
     }
 
-}c
+}

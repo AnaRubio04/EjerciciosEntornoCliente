@@ -1,0 +1,80 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f7;
+    margin: 0;
+    padding: 30px;
+}
+
+main {
+    max-width: 750px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+h1 {
+    color: #3156a3;
+}
+
+h3 {
+    margin-top: 25px;
+    color: #3156a3;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+button {
+    padding: 12px;
+    margin-top: 20px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 5px;
+    background-color: #3156a3;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #203e7c;
+}
+
+#listaPedidos > div {
+    background-color: #f2f4f7;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#mensaje {
+    font-weight: bold;
+}
