@@ -1,0 +1,1 @@
+const CLAVE_STORAGE = "tasks";
