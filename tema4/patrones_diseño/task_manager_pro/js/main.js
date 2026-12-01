@@ -34,7 +34,7 @@ function agregarTarea(){
         const datos = DOMFacade.obtenerDatosFormulario();
 
         const task = TaskFactory.createTask(datos.title, datos.description, datos.priority);
-        tasks.add(task);
+        tasks.push(task);
 
         guardarTareas();
         aplicarFiltro();
@@ -85,7 +85,7 @@ function obtenerStrategy(filtro){
         return new NormalPriorityTasksStrategy();
     }
 
-    if(filtro === "lower"){
+    if(filtro === "low"){
         return new LowPriorityTasksStrategy();
     }
 
@@ -93,7 +93,7 @@ function obtenerStrategy(filtro){
 }
 
 function aplicarFiltro(){
-    const filtro = DOMFacade.obtenerFilto();
+    const filtro = DOMFacade.obtenerFiltro();
     const strategy = obtenerStrategy(filtro);
 
     const tareasFiltradas = strategy.filtrar(tasks);

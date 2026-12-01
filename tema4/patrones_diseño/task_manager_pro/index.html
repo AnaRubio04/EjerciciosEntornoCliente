@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="./js/main.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Task Manager Pro</h1>
+        <p>Organiza tus tareas fácilmente</p>
+    </header>
+
+    <main>
+
+        <!-- FORMULARIO -->
+        <section class="form-section">
+            <h2>Nueva tarea</h2>
+
+            <form id="task-form">
+
+                <label for="title">Título</label>
+                <input type="text" id="title" placeholder="Nombre de la tarea" required>
+
+                <label for="description">Descripción</label>
+                <textarea id="description" placeholder="Describe la tarea"></textarea>
+
+                <label for="priority">Prioridad</label>
+                <select id="priority">
+                    <option value="low">Baja</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="high">Alta</option>
+                </select>
+
+                <button type="submit" id="btn-add-task">
+                    Añadir tarea
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <!-- LISTADO -->
+        <section class="tasks-section">
+
+            <div class="tasks-header">
+                <h2>Mis tareas</h2>
+
+                <select id="filter">
+                    <option value="all">Todas</option>
+                    <option value="pending">Pendientes</option>
+                    <option value="completed">Completadas</option>
+                    <option value="high">Prioridad alta</option>
+                    <option value="normal">Prioridad normal</option>
+                    <option value="low">Prioridad baja</option>
+                </select>
+            </div>
+
+            <div id="task-list"></div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

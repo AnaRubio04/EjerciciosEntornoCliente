@@ -9,7 +9,7 @@ export class DOMFacade {
         };
     }
 
-    static obtenerFilto(){
+    static obtenerFiltro(){
         return document.getElementById("filter").value;
     }
 

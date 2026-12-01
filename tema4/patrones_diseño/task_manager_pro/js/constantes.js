@@ -1,1 +1,1 @@
-const CLAVE_STORAGE = "tasks";
+export const CLAVE_STORAGE = "tasks";

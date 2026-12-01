@@ -5,6 +5,6 @@ export class Task {
         this.description = description;
         this.priority = priority;
         this.done = done;
-        this.createdAt = createdAt;
+        this.createdAt = new Date(createdAt);
     }
 }
