@@ -1,0 +1,18 @@
+
+#tablero {
+    width: 600px;
+    height: 350px;
+    border: 2px solid black;
+    position: relative;
+    background: #eeeeee;
+}
+
+#objetivo {
+    width: 55px;
+    height: 55px;
+    background: crimson;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+}
+  

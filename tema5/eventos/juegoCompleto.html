@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Atrapa los objetos</title>
+
+    <style>
+        #tablero {
+            width: 600px;
+            height: 400px;
+            border: 2px solid black;
+            position: relative;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        #jugador {
+            width: 40px;
+            height: 40px;
+            background: blue;
+            position: absolute;
+            bottom: 0;
+            left: 280px;
+        }
+
+        .moneda {
+            width: 25px;
+            height: 25px;
+            background: gold;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .obstaculo {
+            width: 30px;
+            height: 30px;
+            background: crimson;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Atrapa los objetos</h1>
+
+    <p>Puntos: <span id="puntos">0</span></p>
+    <p>Vidas: <span id="vidas">3</span></p>
+    <p>Tiempo: <span id="tiempo">30</span></p>
+
+    <div id="tablero">
+        <div id="jugador"></div>
+    </div>
+
+    <button id="iniciar">Iniciar / Reiniciar</button>
+
+    <script>
+
+        const tablero = document.getElementById("tablero");
+        const jugador = document.getElementById("jugador");
+
+        // Recuperamos los elementos que muestran los resultados
+        const puntosHTML = document.getElementById("puntos");
+        const vidasHTML = document.getElementById("vidas");
+        const tiempoHTML = document.getElementById("tiempo");
+
+        const boton = document.getElementById("iniciar");
+
+        // Variables que guardan el estado actual de la partida
+        let xJugador = 280;
+        let puntos = 0;
+        let vidas = 3;
+        let tiempo = 30;
+
+        // Indica si la partida está activa
+        let jugando = false;
+
+        // Array común para guardar monedas y obstáculos
+        let objetos = [];
+
+        // Cada intervalo tiene una función distinta
+        let intervaloCrear = null;
+        let intervaloMover = null;
+        let intervaloTiempo = null;
+
+        // Asociamos los eventos
+        boton.addEventListener("click", iniciarJuego);
+        document.addEventListener("keydown", moverJugador);
+
+        function moverJugador(evento) {
+
+            // No permitimos mover al jugador si el juego está parado
+            if (!jugando) {
+                return;
+            }
+
+            // Movemos al jugador según la flecha pulsada
+            if (evento.key === "ArrowRight") {
+                xJugador += 15;
+            }
+
+            if (evento.key === "ArrowLeft") {
+                xJugador -= 15;
+            }
+
+            // Limitamos su movimiento al ancho del tablero
+            xJugador = Math.max(
+                0,
+                Math.min(xJugador, tablero.clientWidth - 40)
+            );
+
+            // Actualizamos su posición visual
+            jugador.style.left = xJugador + "px";
+        }
+
+        function crearObjeto() {
+
+            // Elegimos aleatoriamente si aparece una moneda
+            // Aproximadamente el 60 % serán monedas
+            let esMoneda = Math.random() < 0.6;
+
+            let elemento = document.createElement("div");
+
+            // Asignamos la clase dependiendo del tipo de objeto
+            if (esMoneda) {
+                elemento.classList.add("moneda");
+            } else {
+                elemento.classList.add("obstaculo");
+            }
+
+            // Las monedas y los obstáculos tienen tamaños diferentes
+            let ancho = esMoneda ? 25 : 30;
+
+            // Calculamos una X aleatoria en la que el objeto quepa entero
+            let x = Math.floor(
+                Math.random() * (tablero.clientWidth - ancho + 1)
+            );
+
+            // Colocamos el objeto en la parte superior
+            elemento.style.left = x + "px";
+            elemento.style.top = "0px";
+
+            // Lo añadimos al tablero
+            tablero.appendChild(elemento);
+
+            // Guardamos todos sus datos en el array
+            objetos.push({
+                elemento: elemento,
+                x: x,
+                y: 0,
+                ancho: ancho,
+                alto: ancho,
+                tipo: esMoneda ? "moneda" : "obstaculo"
+            });
+        }
+
+        function moverObjetos() {
+
+            // Recorremos desde el último hasta el primero
+            // porque podemos eliminar objetos durante el recorrido
+            for (let i = objetos.length - 1; i >= 0; i--) {
+
+                let objeto = objetos[i];
+
+                // Hacemos que el objeto descienda
+                objeto.y += 4;
+
+                // Actualizamos su posición en el HTML
+                objeto.elemento.style.top =
+                    objeto.y + "px";
+
+                // Comprobamos si toca al jugador
+                if (hayColision(objeto)) {
+
+                    // Si es moneda, aumentamos los puntos
+                    if (objeto.tipo === "moneda") {
+                        puntos++;
+                        puntosHTML.textContent = puntos;
+
+                    } else {
+                        // Si es obstáculo, perdemos una vida
+                        vidas--;
+                        vidasHTML.textContent = vidas;
+                    }
+
+                    // Eliminamos el objeto que ha colisionado
+                    eliminarObjeto(i);
+
+                    // Comprobamos si se han agotado las vidas
+                    if (vidas <= 0) {
+                        terminarJuego();
+                        return;
+                    }
+
+                } else if (objeto.y > tablero.clientHeight) {
+
+                    // Si llega al fondo, también lo eliminamos
+                    eliminarObjeto(i);
+                }
+            }
+        }
+
+        function hayColision(objeto) {
+
+            // Medidas del jugador
+            let anchoJugador = 40;
+            let altoJugador = 40;
+
+            // Calculamos el borde derecho del jugador
+            let xDerecha = xJugador + anchoJugador;
+
+            // El jugador está colocado en la parte inferior
+            let yJugador = tablero.clientHeight - altoJugador;
+
+            // Calculamos los límites del objeto
+            let objetoDerecha = objeto.x + objeto.ancho;
+            let objetoAbajo = objeto.y + objeto.alto;
+
+            // Comprobamos si los dos rectángulos se superponen
+            return (
+                xJugador < objetoDerecha &&
+                xDerecha > objeto.x &&
+                yJugador < objetoAbajo &&
+                yJugador + altoJugador > objeto.y
+            );
+        }
+
+        function eliminarObjeto(i) {
+
+            // Eliminamos el elemento visual del HTML
+            objetos[i].elemento.remove();
+
+            // Eliminamos sus datos del array
+            objetos.splice(i, 1);
+        }
+
+        function iniciarJuego() {
+
+            // Detenemos cualquier intervalo anterior por seguridad
+            detenerIntervalos();
+
+            // Eliminamos objetos que hayan quedado de otra partida
+            limpiarObjetos();
+
+            // Reiniciamos puntuación, vidas, tiempo y posición
+            puntos = 0;
+            vidas = 3;
+            tiempo = 30;
+            xJugador = 280;
+
+            jugando = true;
+
+            // Mostramos los valores iniciales
+            puntosHTML.textContent = puntos;
+            vidasHTML.textContent = vidas;
+            tiempoHTML.textContent = tiempo;
+
+            // Colocamos al jugador en su posición inicial
+            jugador.style.left = xJugador + "px";
+
+            // Desactivamos el botón mientras se juega
+            boton.disabled = true;
+
+            // Generamos un objeto cada segundo
+            intervaloCrear = setInterval(crearObjeto, 1000);
+
+            // Movemos los objetos cada 30 milisegundos
+            intervaloMover = setInterval(moverObjetos, 30);
+
+            // Actualizamos la cuenta atrás cada segundo
+            intervaloTiempo = setInterval(function() {
+
+                tiempo--;
+                tiempoHTML.textContent = tiempo;
+
+                // Cuando llega a cero, terminamos la partida
+                if (tiempo <= 0) {
+                    terminarJuego();
+                }
+
+            }, 1000);
+        }
+
+        function terminarJuego() {
+
+            // Cambiamos el estado del juego
+            jugando = false;
+
+            // Detenemos los tres intervalos
+            detenerIntervalos();
+
+            // Permitimos volver a iniciar
+            boton.disabled = false;
+
+            alert("Fin de partida. Puntuación: " + puntos);
+        }
+
+        function detenerIntervalos() {
+
+            // Paramos la generación de objetos
+            clearInterval(intervaloCrear);
+
+            // Paramos el movimiento
+            clearInterval(intervaloMover);
+
+            // Paramos el cronómetro
+            clearInterval(intervaloTiempo);
+
+            // Indicamos que no hay intervalos activos
+            intervaloCrear = null;
+            intervaloMover = null;
+            intervaloTiempo = null;
+        }
+
+        function limpiarObjetos() {
+
+            // Eliminamos todos los objetos que quedan en el tablero
+            for (let i = 0; i < objetos.length; i++) {
+                objetos[i].elemento.remove();
+            }
+
+            // Vaciamos el array
+            objetos = [];
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Atrapa los círculos</title>
+
+    <style>
+        #tablero {
+            width: 500px;
+            height: 350px;
+            border: 2px solid black;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circulo {
+            width: 35px;
+            height: 35px;
+            background: orange;
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Atrapa los círculos</h1>
+
+    <p>Puntos: <span id="puntos">0</span></p>
+    <p>Tiempo: <span id="tiempo">20</span></p>
+
+    <div id="tablero"></div>
+
+    <button id="iniciar">Iniciar partida</button>
+
+    <script>
+
+        const tablero = document.getElementById("tablero");
+        const puntosHTML = document.getElementById("puntos");
+        const tiempoHTML = document.getElementById("tiempo");
+        const boton = document.getElementById("iniciar");
+
+        // Array que guarda los círculos activos
+        let objetos = [];
+
+        let puntos = 0;
+        let tiempo = 20;
+
+        // Indica si la partida está funcionando
+        let jugando = false;
+
+        // Guardamos los identificadores de los dos intervalos
+        let intervaloGenerar = null;
+        let intervaloTiempo = null;
+
+        // Asociamos el botón con la función de inicio
+        boton.addEventListener("click", iniciarJuego);
+
+        function crearObjeto() {
+
+            // Creamos un nuevo círculo
+            let objeto = document.createElement("div");
+            objeto.classList.add("circulo");
+
+            // Posiciones aleatorias dentro del tablero
+            let x = Math.floor(
+                Math.random() * (tablero.clientWidth - 35 + 1)
+            );
+
+            let y = Math.floor(
+                Math.random() * (tablero.clientHeight - 35 + 1)
+            );
+
+            objeto.style.left = x + "px";
+            objeto.style.top = y + "px";
+
+            // Añadimos un evento click a cada círculo
+            objeto.addEventListener("click", function () {
+
+                // Si la partida ha terminado, no hacemos nada
+                if (!jugando) {
+                    return;
+                }
+
+                // Sumamos un punto
+                puntos++;
+
+                // Actualizamos los puntos que aparecen en el HTML
+                puntosHTML.textContent = puntos;
+
+                // Eliminamos el círculo visualmente
+                objeto.remove();
+
+                // Creamos un array nuevo sin el círculo pulsado
+                objetos = objetos.filter(function (elemento) {
+                    return elemento !== objeto;
+                });
+
+            });
+
+            // Añadimos el círculo al tablero
+            tablero.appendChild(objeto);
+
+            // Guardamos el círculo en el array
+            objetos.push(objeto);
+        }
+
+        function iniciarJuego() {
+
+            // Evitamos iniciar dos partidas a la vez
+            if (jugando) {
+                return;
+            }
+
+            // Eliminamos objetos que puedan quedar de otra partida
+            limpiarTablero();
+
+            // Reiniciamos los valores
+            puntos = 0;
+            tiempo = 20;
+            jugando = true;
+
+            puntosHTML.textContent = puntos;
+            tiempoHTML.textContent = tiempo;
+
+            // Desactivamos el botón durante la partida
+            boton.disabled = true;
+
+            // Generamos círculos cada segundo
+            intervaloGenerar = setInterval(crearObjeto, 1000);
+
+            // Controlamos el tiempo restante
+            intervaloTiempo = setInterval(function () {
+
+                // Restamos un segundo
+                tiempo--;
+
+                // Actualizamos el contador
+                tiempoHTML.textContent = tiempo;
+
+                // Si llega a cero, terminamos
+                if (tiempo <= 0) {
+                    terminarJuego();
+                }
+
+            }, 1000);
+        }
+
+        function terminarJuego() {
+
+            // Indicamos que ya no estamos jugando
+            jugando = false;
+
+            // Detenemos ambos intervalos
+            clearInterval(intervaloGenerar);
+            clearInterval(intervaloTiempo);
+
+            intervaloGenerar = null;
+            intervaloTiempo = null;
+
+            // Volvemos a habilitar el botón
+            boton.disabled = false;
+
+            alert("Fin de partida. Puntos: " + puntos);
+        }
+
+        function limpiarTablero() {
+
+            // Eliminamos todos los círculos que quedan
+            for (let i = 0; i < objetos.length; i++) {
+
+                objetos[i].remove();
+
+            }
+
+            // Dejamos el array vacío
+            objetos = [];
+        }
+
+    </script>
+
+</body>
+
+</html>

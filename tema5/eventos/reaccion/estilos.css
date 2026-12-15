@@ -1,0 +1,25 @@
+body {
+    text-align: center;
+    font-family: Arial;
+}
+
+#zonaJuego {
+    width: 350px;
+    height: 200px;
+    margin: 30px auto;
+    background: lightgray;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    cursor: pointer;
+    border: 2px solid black;
+}
+
+.verde {
+    background: green !important;
+}
+
+.rojo {
+    background: red !important;
+}

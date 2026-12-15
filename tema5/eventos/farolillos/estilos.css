@@ -1,0 +1,83 @@
+
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f5f0e8;
+}
+
+/* Información del juego */
+#informacion {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Zona del color objetivo */
+#objetivo {
+    margin: 20px auto;
+}
+
+/* Texto del color que debemos buscar */
+#colorObjetivo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Botón iniciar */
+button {
+    padding: 12px 25px;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+/* Tablero */
+#tablero {
+    width: 750px;
+    min-height: 350px;
+    border: 3px solid #795548;
+    background-color: #fffaf0;
+    margin: 20px auto;
+    padding: 15px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 20px;
+}
+
+/* Farolillos */
+.farolillo {
+    width: 65px;
+    height: 85px;
+
+    border-radius: 35% 35% 45% 45%;
+
+    cursor: pointer;
+
+    border: 3px solid rgba(0, 0, 0, 0.2);
+
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+    transition: transform 0.15s;
+}
+
+/* Efecto al pasar el ratón */
+.farolillo:hover {
+    transform: scale(1.12);
+}
+
+/* Cuando se pulsa */
+.farolillo:active {
+    transform: scale(0.9);
+}
+
+/* Mensaje final */
+#mensaje {
+    color: #795548;
+}

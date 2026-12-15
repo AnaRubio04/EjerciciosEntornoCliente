@@ -1,0 +1,30 @@
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+#tablero {
+    width: 440px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.tarjeta {
+    width: 100px;
+    height: 100px;
+    font-size: 30px;
+    cursor: pointer;
+    background: lightblue;
+    border: 2px solid black;
+}
+
+.descubierta {
+    background: white;
+}
+
+.encontrada {
+    background: lightgreen;
+    cursor: default;
+}

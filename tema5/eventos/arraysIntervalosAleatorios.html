@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Generación automática</title>
+
+    <style>
+        #tablero {
+            width: 500px;
+            height: 350px;
+            border: 2px solid black;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circulo {
+            width: 30px;
+            height: 30px;
+            background: blue;
+            border-radius: 50%;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Generación automática</h1>
+
+    <div id="tablero"></div>
+
+    <button id="iniciar">Iniciar</button>
+    <button id="parar">Parar</button>
+    <button id="limpiar">Limpiar</button>
+
+    <script>
+
+        const tablero = document.getElementById("tablero");
+
+        // Array donde guardaremos todos los círculos creados
+        let circulos = [];
+
+        // Variable para guardar el identificador del intervalo
+        let intervalo = null;
+
+        // Asociamos cada botón con su función
+        document.getElementById("iniciar")
+            .addEventListener("click", iniciar);
+
+        document.getElementById("parar")
+            .addEventListener("click", parar);
+
+        document.getElementById("limpiar")
+            .addEventListener("click", limpiar);
+
+        function crearCirculo() {
+
+            // Creamos el elemento
+            let circulo = document.createElement("div");
+
+            // Le asignamos los estilos
+            circulo.classList.add("circulo");
+
+            // Calculamos posiciones aleatorias dentro del tablero
+            let x = Math.floor(
+                Math.random() * (tablero.clientWidth - 30 + 1)
+            );
+
+            let y = Math.floor(
+                Math.random() * (tablero.clientHeight - 30 + 1)
+            );
+
+            // Aplicamos las coordenadas
+            circulo.style.left = x + "px";
+            circulo.style.top = y + "px";
+
+            // Añadimos el círculo al HTML
+            tablero.appendChild(circulo);
+
+            // Guardamos el elemento en el array
+            circulos.push(circulo);
+        }
+
+        function iniciar() {
+
+            // Si ya hay un intervalo funcionando, no hacemos nada
+            if (intervalo !== null) {
+                return;
+            }
+
+            // Ejecutamos crearCirculo cada 1000 milisegundos
+            intervalo = setInterval(crearCirculo, 1000);
+        }
+
+        function parar() {
+
+            // Detenemos el intervalo
+            clearInterval(intervalo);
+            // Indicamos que ya no hay ningún intervalo activo
+            intervalo = null;
+        }
+
+        function limpiar() {
+
+            // Recorremos el array para eliminar cada círculo del HTML
+            for (let i = 0; i < circulos.length; i++) {
+
+                circulos[i].remove();
+
+            }
+
+            // Vaciamos el array
+            circulos = [];
+        }
+
+    </script>
+
+</body>
+
+</html>

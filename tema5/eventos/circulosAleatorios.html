@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Círculos aleatorios</title>
+
+    <style>
+        /* Creamos el tablero de juego */
+        #tablero {
+            width: 500px;
+            height: 350px;
+            border: 2px solid black;
+
+            /* Los objetos se posicionarán respecto al tablero */
+            position: relative;
+
+            /* Evita que los objetos sobresalgan visualmente */
+            overflow: hidden;
+        }
+
+        /* Estilo de cada círculo */
+        .circulo {
+            width: 30px;
+            height: 30px;
+            background: red;
+            border-radius: 50%;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Círculos aleatorios</h1>
+
+    <!-- Zona donde aparecerán los círculos -->
+    <div id="tablero"></div>
+
+    <button id="crear">Crear círculo</button>
+
+    <script>
+
+        // Recuperamos el tablero y el botón del HTML
+        const tablero = document.getElementById("tablero");
+        const boton = document.getElementById("crear");
+
+        // Cuando pulsamos el botón, ejecutamos crearCirculo
+        boton.addEventListener("click", crearCirculo);
+
+        function crearCirculo() {
+
+            // Creamos un nuevo elemento div
+            let circulo = document.createElement("div");
+
+            // Le asignamos la clase CSS para darle forma y color
+            circulo.classList.add("circulo");
+
+            // Tamaño del círculo
+            let ancho = 30;
+            let alto = 30;
+
+            // Calculamos una posición X aleatoria
+            // Restamos el ancho del círculo para que no salga del tablero
+            let x = Math.floor(
+                Math.random() * (tablero.clientWidth - ancho + 1)
+            );
+
+            // Calculamos una posición Y aleatoria
+            // Restamos la altura del círculo para que quepa entero
+            let y = Math.floor(
+                Math.random() * (tablero.clientHeight - alto + 1)
+            );
+
+            // Colocamos el círculo en las coordenadas calculadas
+            circulo.style.left = x + "px";
+            circulo.style.top = y + "px";
+
+            // Añadimos el círculo dentro del tablero
+            tablero.appendChild(circulo);
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+body {
+    text-align: center;
+    font-family: Arial;
+}
+
+#tablero {
+    width: 400px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.numero {
+    padding: 25px;
+    font-size: 22px;
+    cursor: pointer;
+    border: none;
+    background: lightblue;
+}
+
+.correcto {
+    background: lightgreen;
+}
+
+.incorrecto {
+    background: lightcoral;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Atrapa los círculos</title>
+
+    <!-- Conectamos el archivo CSS -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- Conectamos JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <h1>¡Atrapa los círculos!</h1>
+
+    <!-- Información de la partida -->
+    <div id="informacion">
+
+        <p id="puntos">Puntos: 0</p>
+
+        <p id="vidas">Vidas: 3</p>
+
+        <p id="tiempo">Tiempo: 30</p>
+
+    </div>
+
+    <!-- Leyenda de colores -->
+    <div id="leyenda">
+        <p>🟢 Verde: +1 punto</p>
+        <p>🔵 Azul: +2 puntos</p>
+        <p>🔴 Rojo: pierdes una vida</p>
+    </div>
+
+    <!-- Botón para comenzar -->
+    <button id="iniciar">Iniciar juego</button>
+
+    <!-- Tablero donde aparecen los círculos -->
+    <div id="tablero"></div>
+
+    <!-- Mensaje final -->
+    <h2 id="mensaje"></h2>
+
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f2f2f2;
+}
+
+.marcador {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+#zonaJuego {
+    width: 700px;
+    height: 400px;
+    background: white;
+    border: 2px solid black;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.objetivo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+}

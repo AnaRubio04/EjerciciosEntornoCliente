@@ -1,0 +1,26 @@
+body {
+    text-align: center;
+    font-family: Arial;
+}
+
+#tablero {
+    width: 330px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.agujero {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #795548;
+    border: 3px solid black;
+    cursor: pointer;
+    font-size: 35px;
+}
+
+.topo {
+    background: lightgreen;
+}
