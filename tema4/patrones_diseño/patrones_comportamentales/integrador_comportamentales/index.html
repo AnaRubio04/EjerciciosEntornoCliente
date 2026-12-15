@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Incident Manager</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Incident Manager</h1>
+        <p>Gestión de incidencias técnicas</p>
+    </header>
+
+    <main>
+
+        <!-- ESTADÍSTICAS -->
+
+        <section id="estadisticas">
+
+            <h2>Estadísticas</h2>
+
+            <div>
+                Total: <span id="total">0</span>
+            </div>
+
+            <div>
+                Abiertas: <span id="abiertas">0</span>
+            </div>
+
+            <div>
+                Críticas: <span id="criticas">0</span>
+            </div>
+
+            <div>
+                Resueltas: <span id="resueltas">0</span>
+            </div>
+
+        </section>
+
+
+        <!-- FORMULARIO -->
+
+        <section>
+
+            <h2>Nueva incidencia</h2>
+
+            <form id="incident-form">
+
+                <label for="title">Título</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    required
+                >
+
+                <label for="category">Categoría</label>
+
+                <select id="category" required>
+                    <option value="">Seleccionar</option>
+                    <option value="Sistemas">Sistemas</option>
+                    <option value="Redes">Redes</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                </select>
+
+                <label for="priority">Prioridad</label>
+
+                <select id="priority" required>
+                    <option value="">Seleccionar</option>
+                    <option value="Baja">Baja</option>
+                    <option value="Media">Media</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Crítica">Crítica</option>
+                </select>
+
+                <button type="submit">
+                    Crear incidencia
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- CONTROLES -->
+
+        <section>
+
+            <h2>Controles</h2>
+
+            <label for="sort">Ordenar por:</label>
+
+            <select id="sort">
+                <option value="priority">Prioridad</option>
+                <option value="date">Fecha</option>
+            </select>
+
+            <button id="undo" type="button">
+                Deshacer
+            </button>
+
+            <button id="redo" type="button">
+                Rehacer
+            </button>
+
+        </section>
+
+
+        <!-- MENSAJES -->
+
+        <section>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+
+        <!-- LISTADO -->
+
+        <section>
+
+            <h2>Listado de incidencias</h2>
+
+            <div id="incident-list"></div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>
