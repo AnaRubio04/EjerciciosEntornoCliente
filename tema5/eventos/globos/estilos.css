@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #eaf4ff;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  color: #435b91;
+}
+
+#informacion {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+#zonaJuego {
+  width: 90%;
+  max-width: 1000px;
+  height: 500px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+  background-color: white;
+  border: 3px solid #435b91;
+  border-radius: 12px;
+}
+
+/* ESTILO DE LOS GLOBOS */
+
+.globo {
+  width: 50px;
+  height: 65px;
+  position: absolute;
+  border-radius: 50% 50% 45% 45%;
+  cursor: pointer;
+}
+
+/* NUDO DEL GLOBO */
+
+.globo::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 20px;
+  width: 10px;
+  height: 10px;
+  background-color: inherit;
+  transform: rotate(45deg);
+}
+
+/* MENSAJE */
+
+#mensaje {
+  color: #435b91;
+  font-size: 18px;
+  font-weight: bold;
+  min-height: 25px;
+}
+
+/* BOTONES */
+
+button {
+  background-color: #435b91;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  margin: 5px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #30446f;
+}
+
+@media (max-width: 600px) {
+  #informacion {
+    gap: 12px;
+    font-size: 15px;
+  }
+
+  #zonaJuego {
+    width: 100%;
+    height: 450px;
+  }
+}
