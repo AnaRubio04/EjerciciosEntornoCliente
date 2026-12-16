@@ -1,0 +1,88 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f2f2f2;
+    margin: 20px;
+}
+
+h1 {
+    color: #333;
+}
+
+form {
+    margin: 20px;
+}
+
+input {
+    width: 65px;
+    padding: 6px;
+    margin: 5px;
+}
+
+button {
+    padding: 9px 15px;
+    margin: 8px;
+    border: none;
+    border-radius: 5px;
+    background-color: #3978b9;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #245783;
+}
+
+#informacion {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+#informacion h2 {
+    font-size: 20px;
+}
+
+#tablero {
+    display: grid;
+    gap: 2px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.casilla {
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    border: 1px solid #ccc;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 23px;
+}
+
+.jugador {
+    background-color: lightblue;
+}
+
+.moneda {
+    background-color: gold;
+}
+
+.peligro {
+    background-color: #ff9999;
+}
+
+#mensaje {
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 20px;
+}

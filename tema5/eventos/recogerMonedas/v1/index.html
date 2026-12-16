@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recoge las monedas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Recoge las monedas</h1>
+
+    <form id="formulario">
+        <label>Filas:</label>
+        <input type="number" id="filas" min="5" max="15" value="8">
+
+        <label>Columnas:</label>
+        <input type="number" id="columnas" min="5" max="15" value="8">
+
+        <button type="submit">Empezar juego</button>
+    </form>
+
+    <h2>Puntos: <span id="puntos">0</span></h2>
+
+    <h2>Tiempo: <span id="tiempo">30</span></h2>
+
+    <div id="tablero"></div>
+
+    <p id="mensaje"></p>
+
+    <button id="reiniciar">Reiniciar</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
