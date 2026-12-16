@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Defiende la estación</title>
+
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <h1>Defiende la estación</h1>
+
+    <p>Destruye los meteoritos antes de que atraviesen el tablero.</p>
+
+    <!-- INFORMACIÓN DEL JUEGO -->
+
+    <section id="informacion">
+      <p>Puntos: <span id="puntos">0</span></p>
+
+      <p>Vidas: <span id="vidas">3</span></p>
+
+      <p>Tiempo: <span id="tiempo">60</span></p>
+
+      <p>Récord: <span id="record">0</span></p>
+    </section>
+
+    <!-- TABLERO -->
+
+    <div id="tablero"></div>
+
+    <!-- CAPTURAR METEORITOS -->
+
+    <div id="zonaCaptura">
+      <label for="palabraUsuario"> Escribe la palabra del meteorito: </label>
+
+      <input
+        type="text"
+        id="palabraUsuario"
+        placeholder="Escribe aquí..."
+        autocomplete="off"
+      />
+    </div>
+
+    <!-- MENSAJE -->
+
+    <p id="mensaje"></p>
+
+    <!-- BOTONES -->
+
+    <button type="button" id="btnEmpezar">Empezar partida</button>
+
+    <button type="button" id="btnReiniciar">Reiniciar partida</button>
+  </body>
+</html>
