@@ -1,0 +1,95 @@
+
+body {
+    font-family: Arial;
+    text-align: center;
+    background-color: #f2f2f2;
+}
+
+/* Formulario */
+form {
+    margin: 20px;
+}
+
+input, button {
+    padding: 8px;
+    margin: 5px;
+}
+
+/* Tablero */
+#tablero {
+    display: grid;
+    gap: 2px;
+    width: max-content;
+    margin: 20px auto;
+    padding: 5px;
+    background-color: #555;
+    border: 3px solid black;
+}
+
+/* Cada casilla */
+.casilla {
+    width: 30px;
+    height: 30px;
+    background-color: #dcebdc;
+}
+
+/* Cuerpo de la serpiente */
+.serpiente {
+    background-color: green;
+}
+
+/* Cabeza de la serpiente */
+.cabeza {
+    background-color: darkgreen;
+    border-radius: 8px;
+}
+
+/* Manzana */
+.manzana {
+    background-color: red;
+    border-radius: 50%;
+}
+
+/* ANIMACIÓN DE COMER */
+.comiendo {
+    animation: mordisco 0.25s ease;
+}
+
+/* La cabeza se hace grande y vuelve a su tamaño */
+@keyframes mordisco {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+/* Animación del marcador al sumar un punto */
+.sumar {
+    animation: aumentar 0.3s ease;
+}
+
+@keyframes aumentar {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.6);
+        color: red;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}

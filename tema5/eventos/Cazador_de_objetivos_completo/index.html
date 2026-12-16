@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cazador de objetivos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <header><h1>Cazador de objetivos</h1><p>Captura los objetivos antes de que desaparezcan.</p></header>
+  <section class="stats" aria-label="Marcadores">
+    <div>Puntos <strong id="score">0</strong></div>
+    <div>Vidas <strong id="lives">3</strong></div>
+    <div>Aciertos <strong id="hits">0</strong></div>
+    <div>Fallos <strong id="misses">0</strong></div>
+    <div>Récord <strong id="best-score">0</strong></div>
+  </section>
+  <section class="controls">
+    <button id="start-game" type="button">Iniciar</button>
+    <p id="game-status" role="status">Pulsa Iniciar para jugar.</p>
+  </section>
+  <section class="legend" aria-label="Instrucciones">
+    <span>CLICK: clic (+1)</span><span>A / S / D / F: tecla (+2)</span>
+    <span>BONUS: doble clic (+3)</span><span>X: evita la trampa</span><span>Esc: pausa / continuar</span>
+  </section>
+  <div id="game-area" aria-label="Tablero de juego"></div>
+  <section id="game-over" hidden>
+    <h2>Fin de partida</h2>
+    <p>Puntuación final: <strong id="final-score">0</strong></p>
+    <p>Récord histórico: <strong id="final-best-score">0</strong></p>
+    <button id="restart-game" type="button">Reiniciar</button>
+  </section>
+</main>
+</body>
+</html>

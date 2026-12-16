@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego Snake</title>
+
+    <link rel="stylesheet" href="estilos.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <h1>Juego Snake</h1>
+
+    <!-- Formulario para elegir el tamaño del tablero -->
+    <form id="formulario">
+
+        <label for="filas">Filas:</label>
+        <input type="number" id="filas" min="8" max="20" value="10">
+
+        <label for="columnas">Columnas:</label>
+        <input type="number" id="columnas" min="8" max="20" value="12">
+
+        <button type="submit">Iniciar partida</button>
+
+    </form>
+
+    <!-- Marcador de puntos -->
+    <h2>Puntos: <span id="puntos">0</span></h2>
+
+    <!-- Tablero donde aparecerá la serpiente -->
+    <div id="tablero"></div>
+
+    <!-- Mensajes del juego -->
+    <p id="mensaje">Configura el tablero para empezar.</p>
+
+    <button id="reiniciar" disabled>Reiniciar</button>
+
+</body>
+</html>

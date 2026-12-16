@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #eef2f7;
+  color: #172033;
+}
+main {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 20px;
+}
+h1 {
+  margin: 0;
+}
+header p {
+  color: #526078;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+}
+.stats div {
+  background: white;
+  border: 1px solid #d5deeb;
+  border-radius: 10px;
+  padding: 14px;
+}
+.stats strong {
+  display: block;
+  font-size: 1.8rem;
+}
+.controls,
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.legend {
+  font-size: 0.85rem;
+}
+.legend span {
+  background: white;
+  padding: 8px;
+  border-radius: 6px;
+}
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background: #234bb4;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 3px solid #e8a21b;
+  outline-offset: 3px;
+}
+#game-area {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid #b9c6d8;
+  border-radius: 12px;
+}
+.target {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+  color: white;
+}
+.target.normal {
+  background: #2456b8;
+}
+.target.teclado {
+  background: #087b61;
+  font-size: 1.5rem;
+}
+.target.bonus {
+  background: #f3c64e;
+  color: #302400;
+}
+.target.trampa {
+  background: #b42335;
+  font-size: 1.5rem;
+}
+.target.highlight {
+  outline: 3px solid #172033;
+  outline-offset: 2px;
+}
+#game-over {
+  margin-top: 16px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  main {
+    margin: 0 auto;
+    padding: 12px;
+  }
+  #game-area {
+    height: 360px;
+  }
+}
